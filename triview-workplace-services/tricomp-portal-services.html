@@ -40,16 +40,22 @@
 		</style>
 
 		<!-- Check authorization for Move Me -->
+		<!--
 		<triplat-auth-check app-name="moveMe"
 			auth="{{moveMeAuth}}">
 		</triplat-auth-check>
-
+-->
 		<!-- Check authorization for Locate -->
+	<!--
 		<triplat-auth-check app-name="locate"
 			auth="{{_locateAuth}}">
 		</triplat-auth-check>
-
+-->
 		<div class="container">
+
+	
+
+			<!--
 			<tricomp-portal-service-item 
 				aria-label="Reserve"
 				title="Reserve a meeting room Check availability"
@@ -77,12 +83,14 @@
 					<div aria-label="Find a space to work">Find a space to work</div>
 				</div>
 			</tricomp-portal-service-item>
+-->
+
 
 			<tricomp-portal-service-item 
 				aria-label="Request Service"
 				title="See a problem? Need help? Need a repair?"
 				type="serviceRequest"
-				label="Request Service"
+				label="Request Service DEF"
 				icon="ibm-medium:service-request"
 				hidden$="[[!_hasAppAuth(serviceRequestAuth)]]">
 				<div help-text id="reqservicelabel">
@@ -92,6 +100,80 @@
 				</div>
 			</tricomp-portal-service-item>
 
+			<tricomp-portal-service-item 
+				aria-label="Request Service KEF"
+				title="See a problem? Need help? Need a repair?"
+				type="serviceRequestKEF"
+				label="Request Service KEF"
+				icon="ibm-medium:service-request"
+				hidden$="[[!_hasAppAuth(serviceRequestKefAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
+
+
+			<tricomp-portal-service-item 
+				aria-label="Request Service KEF Admin"
+				title="See a problem? Need help? Need a repair?"
+				type="serviceRequestKEF_admin"
+				label="Request Service KEF Admin"
+				icon="ibm-medium:service-request"
+				hidden$="[[!_hasAppAuth(serviceRequestKefAdminAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
+
+
+			<tricomp-portal-service-item 
+				aria-label="Request Service KEF Basic"
+				title="See a problem? Need help? Need a repair?"
+				type="serviceRequestKEF_basic"
+				label="Request Service KEF Basic"
+				icon="ibm-medium:service-request"
+				hidden$="[[!_hasAppAuth(serviceRequestKefBasicAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
+
+
+			<tricomp-portal-service-item 
+				aria-label="Request Service KEF Requestor"
+				title="See a problem? Need help? Need a repair?"
+				type="serviceRequestKEF_requestor"
+				label="Request Service KEF Requestor"
+				icon="ibm-medium:service-request"
+				hidden$="[[!_hasAppAuth(serviceRequestKefRequestorAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
+
+
+			<tricomp-portal-service-item 
+				aria-label="Request Service FTC"
+				title="See a problem? Need help? Need a repair?"
+				type="serviceRequestFTC"
+				label="Request Service FTC"
+				icon="ibm-medium:service-request"
+				hidden$="[[!_hasAppAuth(serviceRequestFtcAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
+<!--
 			<tricomp-portal-service-item 
 				aria-label="Move Me"
 				title="Find a space View floor plans Request a move"
@@ -119,6 +201,8 @@
 					<div>&nbsp;</div>
 				</div>
 			</tricomp-portal-service-item>
+-->
+
 		</div> 
 
 	</template>

@@ -61355,6 +61355,7 @@ value. `setMax` should move the slider to the maximum value.
             },
 
             _fireOnTap: function () {
+              
               this.fire("service-item-tapped", { serviceType: this.type });
             },
           });
@@ -76469,6 +76470,34 @@ value. `setMax` should move the slider to the maximum value.
 
         <tricore-url
           hidden=""
+          raw-url="/p/web/serviceRequestKEF"
+          bind-url="{{requestKEFMainUrl}}"
+        ></tricore-url>
+        <tricore-url
+          hidden=""
+          raw-url="/p/web/serviceRequestKEF_basic"
+          bind-url="{{requestKEFBasicUrl}}"
+        ></tricore-url>
+        
+        <tricore-url
+          hidden=""
+          raw-url="/p/web/serviceRequestKEF_admin"
+          bind-url="{{requestKEFAdminUrl}}"
+        ></tricore-url>
+
+        <tricore-url
+          hidden=""
+          raw-url="/p/web/serviceRequestKEF_requestor"
+          bind-url="{{requestKEFRequestorUrl}}"
+        ></tricore-url>
+
+        <tricore-url
+          hidden=""
+          raw-url="/p/web/serviceRequestFTC"
+          bind-url="{{requestFTCMainUrl}}"
+        ></tricore-url>
+        <tricore-url
+          hidden=""
           raw-url="/p/web/serviceRequest"
           bind-url="{{requestMainUrl}}"
         ></tricore-url>
@@ -76577,6 +76606,16 @@ value. `setMax` should move the slider to the maximum value.
               this._handleNavigateMoveMe(this.moveMeMainUrl);
             } else if (serviceType === "locate") {
               this._handleNavigateLocate(this.locateMainUrl);
+            } else if (serviceType === "serviceRequestKEF") {
+              this._handleNavigateWithBuilding(this.requestKEFMainUrl, "new");
+            } else if (serviceType === "serviceRequestKEF_admin") {
+              this._handleNavigateWithBuilding(this.requestKEFAdminUrl, "new");
+            } else if (serviceType === "serviceRequestKEF_basic") {
+              this._handleNavigateWithBuilding(this.requestKEFBasicUrl, "new");
+            } else if (serviceType === "serviceRequestKEF_requestor") {
+              this._handleNavigateWithBuilding(this.requestKEFRequestorUrl, "new");
+            } else if (serviceType === "serviceRequestFTC") {
+              this._handleNavigateWithBuilding(this.requestFTCMainUrl, "new");
             }
           },
 

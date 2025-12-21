@@ -126,14 +126,43 @@
 		</triplat-ds>
 
 		<!-- Check authorization for Reserve -->
+		<!--
 		<triplat-auth-check app-name="roomReservation"
 			auth="{{reserveAuth}}"
 			on-check-complete="_handlePortalItemForReserve">
 		</triplat-auth-check>
-
+-->
 		<!-- Check authorization for Service Request -->
+		
+		
 		<triplat-auth-check app-name="serviceRequest"
 			auth="{{serviceRequestAuth}}"
+			on-check-complete="_handlePortalItemForServiceRequest">
+		</triplat-auth-check>
+	
+		<triplat-auth-check app-name="serviceRequestKEF"
+			auth="{{serviceRequestKefAuth}}"
+			on-check-complete="_handlePortalItemForServiceRequest">
+		</triplat-auth-check>
+
+		<triplat-auth-check app-name="serviceRequestKEF_admin"
+			auth="{{serviceRequestKefAdminAuth}}"
+			on-check-complete="_handlePortalItemForServiceRequest">
+		</triplat-auth-check>
+
+		<triplat-auth-check app-name="serviceRequestKEF_basic"
+			auth="{{serviceRequestKefBasicAuth}}"
+			on-check-complete="_handlePortalItemForServiceRequest">
+		</triplat-auth-check>
+
+		<triplat-auth-check app-name="serviceRequestKEF_requestor"
+			auth="{{serviceRequestKefRequestorAuth}}"
+			on-check-complete="_handlePortalItemForServiceRequest">
+		</triplat-auth-check>
+
+
+		<triplat-auth-check app-name="serviceRequestFTC"
+			auth="{{serviceRequestFtcAuth}}"
 			on-check-complete="_handlePortalItemForServiceRequest">
 		</triplat-auth-check>
 
@@ -152,7 +181,13 @@
 
 						<tricomp-portal-services id="services" class="portal-item" 
 							reserve-auth="[[reserveAuth]]"
-							service-request-auth="[[serviceRequestAuth]]">
+							service-request-auth="[[serviceRequestAuth]]"
+							service-request-kef-auth="[[serviceRequestKefAuth]]"
+							service-request-kef-admin-auth="[[serviceRequestKefAdminAuth]]"
+							service-request-kef-basic-auth="[[serviceRequestKefBasicAuth]]"
+							service-request-kef-requestor-auth="[[serviceRequestKefRequestorAuth]]"
+							service-request-ftc-auth="[[serviceRequestFtcAuth]]">
+						
 						</tricomp-portal-services>
 
 						<tricomp-portal-item-reservations id="reservations" class="portal-item"
@@ -301,6 +336,7 @@
 			_handlePortalItemForServiceRequest: function(e) {
 				this._loadPortalItem(e.detail, this.$.requests, 'tricomp-portal-item-requests.html');
 			},
+
 
 			_loadPortalItem: function(detail, element, source){
 				if(this._hasPermission(detail)){
