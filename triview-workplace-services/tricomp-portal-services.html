@@ -91,7 +91,22 @@
 					<div aria-label="Need a repair?">Need a repair?</div>
 				</div>
 			</tricomp-portal-service-item>
+			<tricomp-portal-service-item 
+				aria-label="Complaint Handling"
+				title="See a problem? Need help? Need a repair?"
+				type="complaintHandling"
+				label="Complaint Handling"
 
+
+			
+				icon="carbon:warning"
+				hidden$="[[!_hasAppAuth(complaintHandlingAuth)]]">
+				<div help-text id="reqservicelabel">
+					<div aria-label="See a problem?">See a problem?</div>
+					<div aria-label="Need help?">Need help?</div>
+					<div aria-label="Need a repair?">Need a repair?</div>
+				</div>
+			</tricomp-portal-service-item>
 			<tricomp-portal-service-item 
 				aria-label="Move Me"
 				title="Find a space View floor plans Request a move"

@@ -35940,6 +35940,24 @@ It will also ensure that focus remains in the dialog.
           ></path>
         </svg> </iron-iconset-svg
       ><iron-iconset-svg name="carbon" size="32">
+
+
+ <svg id="warning" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  
+<defs>
+            <style>
+              .event-schedule {
+                fill: none;
+              }
+            </style>
+          </defs>
+          <title>event-schedule</title>
+          <path d="M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z" transform="translate(0 0)"/>
+          
+          <rect x="15" y="8" width="2" height="11"/>
+          <path d="M16,22a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,22Z" transform="translate(0 0)"/>
+</svg>
+
         <svg
           id="event-schedule"
           xmlns="http://www.w3.org/2000/svg"
@@ -35964,6 +35982,7 @@ It will also ensure that focus remains in the dialog.
           ></path>
         </svg>
 
+
         <svg
           id="devices"
           xmlns="http://www.w3.org/2000/svg"
@@ -35987,7 +36006,13 @@ It will also ensure that focus remains in the dialog.
             class="cls-1"
             d="M28,4H6A2,2,0,0,0,4,6v6H6V6H28V20H14v2h2v4H14v2h9V26H18V22H28a2,2,0,0,0,2-2V6A2,2,0,0,0,28,4Z"
           ></path>
-        </svg> </iron-iconset-svg
+        </svg> 
+        
+        
+        
+               
+        
+        </iron-iconset-svg
       ><dom-module id="triplat-icon" assetpath="../triplat-icon/">
         <style>
           :host {
@@ -76466,7 +76491,11 @@ value. `setMax` should move the slider to the maximum value.
             );
           }
         </style>
-
+        <tricore-url
+          hidden=""
+          raw-url="/p/web/complaintHandling"
+          bind-url="{{complaintHandlingMainUrl}}"
+        ></tricore-url>
         <tricore-url
           hidden=""
           raw-url="/p/web/serviceRequest"
@@ -76577,7 +76606,9 @@ value. `setMax` should move the slider to the maximum value.
               this._handleNavigateMoveMe(this.moveMeMainUrl);
             } else if (serviceType === "locate") {
               this._handleNavigateLocate(this.locateMainUrl);
-            }
+            } else if (serviceType === "complaintHandling") {
+              this._handleNavigateWithBuilding(this.complaintHandlingMainUrl, "new");
+            } 
           },
 
           _handleNavigateWithBuilding: function (url, path) {
