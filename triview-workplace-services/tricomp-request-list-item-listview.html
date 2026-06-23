@@ -1,0 +1,288 @@
+<!-- IBM Confidential‌ - OCO Source Materials‌ - (C) COPYRIGHT IBM CORP. 2015-2016‌ - The source code for this program is not published or otherwise‌ divested of its trade secrets, irrespective of what has been‌ deposited with the U.S. Copyright Office. -->
+
+<link rel="import" href="../iron-flex-layout/iron-flex-layout.html">
+<link rel="import" href="../iron-image/iron-image.html">
+<link rel="import" href="../iron-dropdown/iron-dropdown.html">
+<link rel="import" href="../iron-icon/iron-icon.html">
+
+<link rel="import" href="../paper-dialog/paper-dialog.html">
+<link rel="import" href="../paper-button/paper-button.html">
+<link rel="import" href="../paper-icon-button/paper-icon-button.html">
+<link rel="import" href="../paper-listbox/paper-listbox.html">
+<link rel="import" href="../paper-item/paper-item.html">
+
+<link rel="import" href="../triplat-ds/triplat-ds.html">
+<link rel="import" href="../triplat-debug/triplat-debug.html">
+<link rel="import" href="../triplat-date-picker/triplat-date-picker.html">
+<link rel="import" href="../triplat-date-utilities/triplat-date-utilities.html">
+<link rel="import" href="../triplat-icon/triplat-icon.html">
+
+<link rel="import" href="../triplat-loading-indicator/triplat-loading-indicator.html">
+
+
+<dom-module id="tricomp-request-list-item-listview" assetpath="../triapp-request-list/">
+  <template>
+    <style>
+      :host {
+        display: block;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+        border-bottom: 1px solid var(--ibm-gray-10);
+        cursor: pointer;
+        background-color: white;
+      }
+
+      :host:hover {
+        background-color: var(--ibm-gray-10);
+      }
+
+      .request-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 72px;
+        padding: 10px 20px;
+        box-sizing: border-box;
+      }
+
+      .col-icon {
+        flex: 0 0 48px;
+      }
+
+      .col-id {
+        flex: 0 0 150px;
+        color: #4178be;
+        font-size: 16px;
+      }
+
+      .col-main {
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+
+      .col-location {
+        flex: 1 1 260px;
+        min-width: 0;
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      .col-requested {
+        flex: 0 0 250px;
+        font-size: 14px;
+        color: var(--ibm-gray-70);
+      }
+
+      .col-status {
+        flex: 0 0 190px;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      .box-status-color {
+        display: inline-block;
+        width: 8px;
+        height: 40px;
+        margin-right: 10px;
+        background-color: var(--ibm-yellow-40);
+      }
+
+      .status-issued {
+        background-color: var(--ibm-green-30);
+      }
+
+      .request-category {
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--ibm-gray-100);
+      }
+
+      .request-type {
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      iron-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .submitted {
+        font-size: 14px;
+        color: var(--ibm-gray-70);
+      }
+    </style>
+
+    <triplat-loading-indicator show="[[_isBusy(isBusy)]]" hide-background=""></triplat-loading-indicator>
+
+    <div class="request-row" on-tap="_handleOpen">
+
+      <div class="col-icon">
+        <iron-icon hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}"
+                   icon="ibm-medium:service-request">
+        </iron-icon>
+
+        <iron-icon hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}"
+                   icon="ibm:move">
+        </iron-icon>
+      </div>
+
+      <div class="col-id">
+        ID: [[requestItem.requestID]]
+      </div>
+
+      <div class="col-main" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div class="request-category" hidden$="[[!requestItem.requestCategory.value]]">
+          {{requestItem.requestCategory.value}}
+        </div>
+
+        <div class="request-type" hidden$="[[!requestItem.requestType.value]]">
+          {{requestItem.requestType.value}}
+        </div>
+      </div>
+
+      <div class="col-location" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div hidden$="[[!requestItem.room.value]]">
+          {{requestItem.room.value}}
+        </div>
+
+        <div hidden$="[[!requestItem.floor.value]]">
+          {{requestItem.floor.value}}
+        </div>
+
+        <div hidden$="[[!requestItem.building.value]]">
+          {{requestItem.building.value}}
+        </div>
+      </div>
+
+      <div class="col-requested" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div>
+          Requested for: [[requestItem.requestedFor]]
+        </div>
+
+        <div>
+          Submitted:
+          <triplat-date-picker class="submitted"
+                               value="[[requestItem.createdDateTime]]"
+                               display-format="[[currentUser._DateFormat]]"
+                               readonly="">
+          </triplat-date-picker>
+        </div>
+      </div>
+
+      <div class="col-main" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div class="request-category" hidden$="[[!requestItem.requestType.value]]">
+          {{requestItem.requestType.value}}
+        </div>
+      </div>
+
+      <div class="col-location" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div>
+          Requested move date:
+          <triplat-date-picker class="submitted"
+                               value="[[requestItem.moveDate]]"
+                               display-format="[[currentUser._DateFormat]]"
+                               readonly="">
+          </triplat-date-picker>
+        </div>
+
+        <div>
+          Scheduled move date:
+          <span hidden$="{{_isEmpty(requestItem.scheduledDate)}}">
+            <triplat-date-picker class="submitted"
+                                 value="[[requestItem.scheduledDate]]"
+                                 display-format="[[currentUser._DateFormat]]"
+                                 readonly="">
+            </triplat-date-picker>
+          </span>
+
+          <span hidden$="{{!_isEmpty(requestItem.scheduledDate)}}">
+            <triplat-date-picker class="submitted"
+                                 value="[[requestItem.scheduledDateProject]]"
+                                 display-format="[[currentUser._DateFormat]]"
+                                 readonly="">
+            </triplat-date-picker>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-requested" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}"></div>
+
+      <div class="col-status" hidden$="[[_hideStatusBar(requestItem.statusENUS)]]">
+        <span class$="[[_computedStatusColorClass(requestItem.statusENUS)]]"></span>
+        <span>[[requestItem.status]]</span>
+      </div>
+
+    </div>
+
+    <iron-a11y-keys id="tapKeys"
+                    target="[[_targetItem]]"
+                    keys="enter"
+                    on-keys-pressed="_handleOpen">
+    </iron-a11y-keys>
+  </template>
+
+  <script>
+    Polymer({
+
+      is: "tricomp-request-list-item-listview",
+
+      behaviors: [],
+
+      properties: {},
+
+      hostAttributes: {
+        tabindex: '0'
+      },
+
+      observers: [],
+
+      listeners: {},
+
+      _handleOpen: function(e) {
+        this.fire("navigate-request-open", {
+          "requestId": this.requestItem._id,
+          "requestType": this.requestItem.requestTypeENUS.value
+        });
+      },
+
+      _computeAssignmentStatusClass: function(assignmentStatus) {
+        var value = "assignmentStatus " + (Boolean(assignmentStatus) ? assignmentStatus.toLowerCase() : '');
+        return value;
+      },
+
+      _isBusy: function(isBusy) {
+        return isBusy;
+      },
+
+      _isMoveRequest: function(requestType) {
+        return requestType == "Individual Move";
+      },
+
+      _isEmpty: function(val) {
+        return !val || val == "";
+      },
+
+      _hideStatusBar: function(status) {
+        return (!status || status === "");
+      },
+
+      _computedStatusColorClass: function(status) {
+        return (status === "Issued") ? "box-status-color status-issued" : "box-status-color";
+      },
+
+      _targetItem: {
+        type: Object,
+        value: function() {
+          return this;
+        }
+      }
+
+    });
+  </script>
+</dom-module>

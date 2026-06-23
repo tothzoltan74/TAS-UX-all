@@ -63468,6 +63468,40 @@ value. `setMax` should move the slider to the maximum value.
             #tabsContent > ::content > *:not(#selectionBar) {
               height: 100%;
             }
+
+            
+
+
+
+      #tabsOuter {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border-bottom: 1px solid #ddd;
+      }
+
+      #tabsContainer {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      #tabsContent {
+        width: auto;
+      }
+
+      #tabsEndIcon {
+        flex: 0 0 auto;
+        width: 48px;
+          height: 48px;
+          padding: 8px;
+        margin-left: 12px;
+        margin-right: 16px;
+        color: #1a73e8;
+        cursor: pointer;
+      }
+
+
           </style>
 
           <paper-icon-button
@@ -63491,6 +63525,25 @@ value. `setMax` should move the slider to the maximum value.
               <content select="*"></content>
             </div>
           </div>
+
+<div hidden$="{{!_responsiveWidthMet}}">
+  <div hidden$="[[!enabledChangeView]]">
+<template is="dom-if" if="[[!showListView]]">
+      <iron-icon id="tabsEndIcon"
+                icon="icons:view-list"
+                on-tap="_showListView">
+      </iron-icon>
+    </template>
+    <template is="dom-if" if="[[showListView]]">
+      <iron-icon id="tabsEndIcon"
+                icon="icons:view-module"
+                on-tap="_showCardView">
+      </iron-icon>
+    </template>
+</div>
+</div>
+
+
 
           <paper-icon-button
             icon="paper-tabs:chevron-right"
@@ -63626,6 +63679,39 @@ value. `setMax` should move the slider to the maximum value.
               _previousTab: {
                 type: Object,
               },
+
+                      showListView: {
+          type: Boolean,
+          value: false
+        },
+       
+        listView : {
+          type: Boolean,
+          value: false
+        },
+        enabledChangeView: {
+          type: Boolean
+        },
+        showListViewIcon: {
+          type: Boolean,
+          value: false
+        },
+        showCardViewIcon: {
+          type: Boolean,
+          value: false
+        },
+        responsiveWidth: {
+				  type: String,
+				  value: "600px"
+			  },
+        _responsiveWidthMet: {
+          type: Boolean,
+          value: false
+        }
+
+
+
+
             },
 
             hostAttributes: {
@@ -63656,13 +63742,39 @@ value. `setMax` should move the slider to the maximum value.
               );
             },
 
-            ready: function () {
-              this.setScrollDirection("y", this.$.tabsContainer);
-            },
+      ready: function() {
+        if(this.listView) {
+            this.set('showListView', true);
+        } else {
+            this.set('showListView', false);
+        }
+        this.setScrollDirection('y', this.$.tabsContainer);
+      
+        this._computeMediaQueryCst(this.responsiveWidth);
+      },
 
             detached: function () {
               this._cancelPendingActivation();
             },
+
+      _computeMediaQuery: function(responsiveWidth) {   
+			  return "min-width: " + responsiveWidth;
+		  },
+
+      _computeMediaQueryCst: function(responsiveWidth) {  
+        this.set('_responsiveWidthMet', "min-width: " + responsiveWidth);     
+		  },
+
+      _showListView: function() {
+        this.set('showListView', true);
+        this.fire('show-list-view');
+      },
+
+      _showCardView: function() {
+        this.set('showListView', false);
+        this.fire('show-card-view');
+      },
+
 
             _noinkChanged: function (noink) {
               var childTabs = Polymer.dom(this).querySelectorAll("paper-tab");
@@ -64284,6 +64396,8 @@ value. `setMax` should move the slider to the maximum value.
 
           <paper-tabs
             id="triTab"
+            enabled-change-view="[[enabledChangeView]]" 
+            list-view="[[listView]]"
             selected="{{selected}}"
             on-iron-select="_handleIronSelected"
             on-iron-deselect="_handleIronDeselected"
@@ -64380,16 +64494,29 @@ value. `setMax` should move the slider to the maximum value.
               type: Boolean,
               value: false,
             },
+            listView: {
+			        type: Boolean
+			      },
+            enabledChangeView: {
+              type: Boolean
+            }
           },
 
           listeners: {
             update: "_tabsUpdated",
             "badge-update": "_tabsUpdated",
+            'show-list-view': '_showListView'
+
           },
 
           observers: [
             "_handleBadgeMaxNumberAndTabs(badgeMaxNumber, _tabElements)",
           ],
+
+          
+          _showListView: function() {
+              //alert(' show-list-view event - triblock-tabs component');
+          },
 
           attached: function () {
             if (!this._tabElementsLoaded()) {
@@ -64726,6 +64853,284 @@ value. `setMax` should move the slider to the maximum value.
           })();
         </script>
       </dom-module>
+
+
+
+
+<dom-module id="tricomp-request-list-item-listview" assetpath="../triapp-request-list/">
+  <template>
+    <style>
+      :host {
+        display: block;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+        border-bottom: 1px solid var(--ibm-gray-10);
+        cursor: pointer;
+        background-color: white;
+      }
+
+      :host:hover {
+        background-color: var(--ibm-gray-10);
+      }
+
+      .request-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 72px;
+        padding: 10px 20px;
+        box-sizing: border-box;
+      }
+
+      .col-icon {
+        flex: 0 0 48px;
+      }
+
+      .col-id {
+        flex: 0 0 150px;
+        color: #4178be;
+        font-size: 16px;
+      }
+
+      .col-main {
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+
+      .col-location {
+        flex: 1 1 260px;
+        min-width: 0;
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      .col-requested {
+        flex: 0 0 250px;
+        font-size: 14px;
+        color: var(--ibm-gray-70);
+      }
+
+      .col-status {
+        flex: 0 0 190px;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      .box-status-color {
+        display: inline-block;
+        width: 8px;
+        height: 40px;
+        margin-right: 10px;
+        background-color: var(--ibm-yellow-40);
+      }
+
+      .status-issued {
+        background-color: var(--ibm-green-30);
+      }
+
+      .request-category {
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--ibm-gray-100);
+      }
+
+      .request-type {
+        font-size: 14px;
+        color: var(--ibm-gray-100);
+      }
+
+      iron-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .submitted {
+        font-size: 14px;
+        color: var(--ibm-gray-70);
+      }
+    </style>
+
+    <triplat-loading-indicator show="[[_isBusy(isBusy)]]" hide-background=""></triplat-loading-indicator>
+
+    <div class="request-row" on-tap="_handleOpen">
+
+      <div class="col-icon">
+        <iron-icon hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}"
+                   icon="ibm-medium:service-request">
+        </iron-icon>
+
+        <iron-icon hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}"
+                   icon="ibm:move">
+        </iron-icon>
+      </div>
+
+      <div class="col-id">
+        ID: [[requestItem.requestID]]
+      </div>
+
+      <div class="col-main" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div class="request-category" hidden$="[[!requestItem.requestCategory.value]]">
+          {{requestItem.requestCategory.value}}
+        </div>
+
+        <div class="request-type" hidden$="[[!requestItem.requestType.value]]">
+          {{requestItem.requestType.value}}
+        </div>
+      </div>
+
+      <div class="col-location" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div hidden$="[[!requestItem.room.value]]">
+          {{requestItem.room.value}}
+        </div>
+
+        <div hidden$="[[!requestItem.floor.value]]">
+          {{requestItem.floor.value}}
+        </div>
+
+        <div hidden$="[[!requestItem.building.value]]">
+          {{requestItem.building.value}}
+        </div>
+      </div>
+
+      <div class="col-requested" hidden$="{{_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div>
+          Requested for: [[requestItem.requestedFor]]
+        </div>
+
+        <div>
+          Submitted:
+          <triplat-date-picker class="submitted"
+                               value="[[requestItem.createdDateTime]]"
+                               display-format="[[currentUser._DateFormat]]"
+                               readonly="">
+          </triplat-date-picker>
+        </div>
+      </div>
+
+      <div class="col-main" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div class="request-category" hidden$="[[!requestItem.requestType.value]]">
+          {{requestItem.requestType.value}}
+        </div>
+      </div>
+
+      <div class="col-location" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}">
+        <div>
+          Requested move date:
+          <triplat-date-picker class="submitted"
+                               value="[[requestItem.moveDate]]"
+                               display-format="[[currentUser._DateFormat]]"
+                               readonly="">
+          </triplat-date-picker>
+        </div>
+
+        <div>
+          Scheduled move date:
+          <span hidden$="{{_isEmpty(requestItem.scheduledDate)}}">
+            <triplat-date-picker class="submitted"
+                                 value="[[requestItem.scheduledDate]]"
+                                 display-format="[[currentUser._DateFormat]]"
+                                 readonly="">
+            </triplat-date-picker>
+          </span>
+
+          <span hidden$="{{!_isEmpty(requestItem.scheduledDate)}}">
+            <triplat-date-picker class="submitted"
+                                 value="[[requestItem.scheduledDateProject]]"
+                                 display-format="[[currentUser._DateFormat]]"
+                                 readonly="">
+            </triplat-date-picker>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-requested" hidden$="{{!_isMoveRequest(requestItem.requestTypeENUS.value)}}"></div>
+
+      <div class="col-status" hidden$="[[_hideStatusBar(requestItem.statusENUS)]]">
+        <span class$="[[_computedStatusColorClass(requestItem.statusENUS)]]"></span>
+        <span>[[requestItem.status]]</span>
+      </div>
+
+    </div>
+
+    <iron-a11y-keys id="tapKeys"
+                    target="[[_targetItem]]"
+                    keys="enter"
+                    on-keys-pressed="_handleOpen">
+    </iron-a11y-keys>
+  </template>
+
+  <script>
+    Polymer({
+
+      is: "tricomp-request-list-item-listview",
+
+      behaviors: [],
+
+      properties: {},
+
+      hostAttributes: {
+        tabindex: '0'
+      },
+
+      observers: [],
+
+      listeners: {},
+
+      _handleOpen: function(e) {
+        this.fire("navigate-request-open", {
+          "requestId": this.requestItem._id,
+          "requestType": this.requestItem.requestTypeENUS.value
+        });
+      },
+
+      _computeAssignmentStatusClass: function(assignmentStatus) {
+        var value = "assignmentStatus " + (Boolean(assignmentStatus) ? assignmentStatus.toLowerCase() : '');
+        return value;
+      },
+
+      _isBusy: function(isBusy) {
+        return isBusy;
+      },
+
+      _isMoveRequest: function(requestType) {
+        return requestType == "Individual Move";
+      },
+
+      _isEmpty: function(val) {
+        return !val || val == "";
+      },
+
+      _hideStatusBar: function(status) {
+        return (!status || status === "");
+      },
+
+      _computedStatusColorClass: function(status) {
+        return (status === "Issued") ? "box-status-color status-issued" : "box-status-color";
+      },
+
+      _targetItem: {
+        type: Object,
+        value: function() {
+          return this;
+        }
+      }
+
+    });
+  </script>
+</dom-module>
+
+
+
+
+
+
+
+
       <dom-module
         id="tricomp-request-list-item"
         assetpath="../triapp-request-list/"
