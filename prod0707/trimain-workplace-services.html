@@ -137,6 +137,11 @@
 			on-check-complete="_handlePortalItemForServiceRequest">
 		</triplat-auth-check>
 
+		<triplat-auth-check app-name="complaintHandling"
+			auth="{{complaintHandlingAuth}}"
+			on-check-complete="_handlePortalItemForComplaintHandling">
+		</triplat-auth-check>
+
 		<triplat-route id="mainPortalRoute" name="mainPortalPage" path="/"></triplat-route>
 		<triplat-route id="requestsRoute" name="requestsPage" path="/requests"></triplat-route>
 
@@ -152,7 +157,9 @@
 
 						<tricomp-portal-services id="services" class="portal-item" 
 							reserve-auth="[[reserveAuth]]"
-							service-request-auth="[[serviceRequestAuth]]">
+							service-request-auth="[[serviceRequestAuth]]"
+							complaint-handling-auth="[[complaintHandlingAuth]]"
+							>
 						</tricomp-portal-services>
 
 						<tricomp-portal-item-reservations id="reservations" class="portal-item"
@@ -300,6 +307,10 @@
 
 			_handlePortalItemForServiceRequest: function(e) {
 				this._loadPortalItem(e.detail, this.$.requests, 'tricomp-portal-item-requests.html');
+			},
+
+			_handlePortalItemForComplaintHandling: function(e) {
+				//this._loadPortalItem(e.detail, this.$.requests, 'tricomp-portal-item-requests.html');
 			},
 
 			_loadPortalItem: function(detail, element, source){

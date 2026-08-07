@@ -60,7 +60,7 @@
 
 		<tricore-url hidden raw-url="/p/web/moveMe" bind-url="{{moveMeUrl}}"></tricore-url>
 
-		<triplat-ds id="myActiveRequestsDS" name="myRequests" data="{{myActiveRequests}}" loading="{{myActiveRequestsLoading}}" force-server-filtering disable>
+		<triplat-ds id="myActiveRequestsDS" name="myRequests" data="{{myActiveRequests}}" loading="{{myActiveRequestsLoading}}" force-server-filtering disable on-ds-get-complete="_handleDsGetComplete">
 			<triplat-query>
 				<triplat-query-filter name="statusENUS" operator="equals" value="Issued" ignore-if-blank></triplat-query-filter>
 				<triplat-query-or></triplat-query-or>
@@ -72,7 +72,7 @@
 			</triplat-query>
 		</triplat-ds>
 
-		<triplat-ds id="myHistoryRequestsDS" name="myRequests" data="{{myHistoryRequests}}" force-server-filtering disable>
+		<triplat-ds id="myHistoryRequestsDS" name="myRequests" data="{{myHistoryRequests}}" force-server-filtering disable on-ds-get-complete="_handleDsGetComplete">
 			<triplat-query>
 				<triplat-query-filter name="statusENUS" operator="equals" value="Completed" ignore-if-blank></triplat-query-filter>
 				<triplat-query-or></triplat-query-or>
@@ -241,6 +241,10 @@
 				this.doRefresh();
 			},
 
+			_handleDsGetComplete: function() {
+				document.querySelector("#app-loading-indicator").hidden = true;
+			},
+
 			_showListView: function() {
         		this.set('listView', true);
         		this._setCookie('listView', true, 365);
@@ -318,6 +322,8 @@
 			},
 
 			doRefresh: function() {
+				document.querySelector("#app-loading-indicator").hidden = false;
+
 				this.debounce('doRefresh', function () {
 					if (this.$.myActiveRequestsDS) {
 						this.$.myActiveRequestsDS.disable = true;
